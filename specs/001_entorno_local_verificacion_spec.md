@@ -16,8 +16,8 @@ El proyecto opera sobre un sistema Linux NixOS donde el runtime Node.js no se en
 
 ## 3. Historias de Usuario
 
-- **HU-01:** Como desarrollador, quiero instanciar un entorno de desarrollo declarativo y aislado (con activación transparente mediante `direnv`) para disponer de las herramientas necesarias sin alterar la configuración global del sistema operativo anfitrión.
-- **HU-02:** Como evaluador determinista, quiero invocar comandos estandarizados de validación de tipos (`typecheck`), diagnóstico (`check`), compilación (`build`) y suite global (`test`) para auditar la integridad del proyecto de forma reproducible con códigos de salida inequívocos (0 para éxito, distinto de 0 ante fallos).
+- **001-HU-01:** Como desarrollador, quiero instanciar un entorno de desarrollo declarativo y aislado (con activación transparente mediante `direnv`) para disponer de las herramientas necesarias sin alterar la configuración global del sistema operativo anfitrión.
+- **001-HU-02:** Como evaluador determinista, quiero invocar comandos estandarizados de validación de tipos (`typecheck`), diagnóstico (`check`), compilación (`build`) y suite global (`test`) para auditar la integridad del proyecto de forma reproducible con códigos de salida inequívocos (0 para éxito, distinto de 0 ante fallos).
 
 ## 4. Definiciones de Dominio
 
@@ -26,23 +26,23 @@ El proyecto opera sobre un sistema Linux NixOS donde el runtime Node.js no se en
 
 ## 5. Requisitos Funcionales (Criterios de Aceptación en EARS)
 
-- **RF-01 (Event-Driven):** CUANDO el desarrollador o el arnés active el entorno declarativo del repositorio, EL SISTEMA DEBE proveer el runtime de ejecución (Node.js en versión compatible >= 22) y su gestor de paquetes de forma hermética y reproducible.
-- **RF-02 (Event-Driven):** CUANDO el entorno local cuente con la herramienta de shell automático (`direnv`), EL SISTEMA DEBE permitir la carga automática del entorno reproducible al ingresar al directorio raíz del proyecto.
-- **RF-03 (Ubiquitous):** EL SISTEMA DEBE exponer tareas estandarizadas de diagnóstico del framework (`check`) y validación estricta de tipos (`typecheck`) que devuelvan código de salida 0 únicamente cuando no existan inconsistencias de tipado ni errores de esquema Zod.
-- **RF-04 (Unwanted Behavior):** SI se detecta una inconsistencia de tipos o un esquema de contenido inválido durante la verificación estática, ENTONCES EL SISTEMA DEBE finalizar la ejecución con un código de retorno distinto de cero reportando los errores detectados en la salida de error.
-- **RF-05 (Ubiquitous):** EL SISTEMA DEBE exponer una tarea estandarizada de compilación del sitio estático (`build`) que reporte código de salida 0 si y solo si todos los artefactos de producción son construidos satisfactoriamente.
-- **RF-06 (Ubiquitous):** EL SISTEMA DEBE exponer una tarea estandarizada de verificación integral (`test`) que orqueste secuencialmente la validación estática y la compilación, retornando código de salida 0 únicamente si ambas etapas concluyen exitosamente.
-- **RF-07 (Unwanted Behavior):** SI cualquiera de las etapas de la suite integral falla, ENTONCES EL SISTEMA DEBE interrumpir la cadena de ejecución y retornar de inmediato el código de error correspondiente.
+- **001-RF-01 (Event-Driven):** CUANDO el desarrollador o el arnés active el entorno declarativo del repositorio, EL SISTEMA DEBE proveer el runtime de ejecución (Node.js en versión compatible >= 22) y su gestor de paquetes de forma hermética y reproducible.
+- **001-RF-02 (Event-Driven):** CUANDO el entorno local cuente con la herramienta de shell automático (`direnv`), EL SISTEMA DEBE permitir la carga automática del entorno reproducible al ingresar al directorio raíz del proyecto.
+- **001-RF-03 (Ubiquitous):** EL SISTEMA DEBE exponer tareas estandarizadas de diagnóstico del framework (`check`) y validación estricta de tipos (`typecheck`) que devuelvan código de salida 0 únicamente cuando no existan inconsistencias de tipado ni errores de esquema Zod.
+- **001-RF-04 (Unwanted Behavior):** SI se detecta una inconsistencia de tipos o un esquema de contenido inválido durante la verificación estática, ENTONCES EL SISTEMA DEBE finalizar la ejecución con un código de retorno distinto de cero reportando los errores detectados en la salida de error.
+- **001-RF-05 (Ubiquitous):** EL SISTEMA DEBE exponer una tarea estandarizada de compilación del sitio estático (`build`) que reporte código de salida 0 si y solo si todos los artefactos de producción son construidos satisfactoriamente.
+- **001-RF-06 (Ubiquitous):** EL SISTEMA DEBE exponer una tarea estandarizada de verificación integral (`test`) que orqueste secuencialmente la validación estática y la compilación, retornando código de salida 0 únicamente si ambas etapas concluyen exitosamente.
+- **001-RF-07 (Unwanted Behavior):** SI cualquiera de las etapas de la suite integral falla, ENTONCES EL SISTEMA DEBE interrumpir la cadena de ejecución y retornar de inmediato el código de error correspondiente.
 
 ## 6. Requisitos No Funcionales (Verificables)
 
-- **RNF-01:** El entorno declarativo no debe requerir privilegios de superusuario (`root`) para su instanciación en la máquina anfitriona.
-- **RNF-02:** Los comandos estandarizados de chequeo y compilación deben ser idempotentes y respetar la compatibilidad con el motor de ejecución especificado en la constitución del proyecto.
+- **001-RNF-01:** El entorno declarativo no debe requerir privilegios de superusuario (`root`) para su instanciación en la máquina anfitriona.
+- **001-RNF-02:** Los comandos estandarizados de chequeo y compilación deben ser idempotentes y respetar la compatibilidad con el motor de ejecución especificado en la constitución del proyecto.
 
 ## 7. Casos Límite (Edge Cases)
 
-- **CL-01 (Ausencia de binarios globales en el host):** El sistema debe resolver e instanciar el runtime completo en máquinas sin binarios de Node.js o npm en el `$PATH` del sistema.
-- **CL-02 (Discrepancia en Frontmatter de Artículos):** La verificación de contenido debe atrapar campos faltantes o tipos incorrectos en los archivos MDX/Markdown antes de permitir la generación de artefactos finales.
+- **001-CL-01 (Ausencia de binarios globales en el host):** El sistema debe resolver e instanciar el runtime completo en máquinas sin binarios de Node.js o npm en el `$PATH` del sistema.
+- **001-CL-02 (Discrepancia en Frontmatter de Artículos):** La verificación de contenido debe atrapar campos faltantes o tipos incorrectos en los archivos MDX/Markdown antes de permitir la generación de artefactos finales.
 
 ## 8. Fuera de Alcance (Out of Scope)
 
@@ -53,7 +53,7 @@ El proyecto opera sobre un sistema Linux NixOS donde el runtime Node.js no se en
 
 ## 9. Criterios de Finalización (Definition of Done)
 
-- Todos los requisitos (`RF-01` a `RF-07`) cuentan con verificación programática en `[PASA]` ejecutada mediante `.seb/bin/seb verify entorno_local_verificacion`.
+- Todos los requisitos (`001-RF-01` a `001-RF-07`) cuentan con verificación programática en `[PASA]` ejecutada mediante `.seb/bin/seb verify entorno_local_verificacion`.
 - Cero violaciones a `docs/constitution.md`.
 
 ## 10. Dudas Abiertas y Puntos por Clarificar

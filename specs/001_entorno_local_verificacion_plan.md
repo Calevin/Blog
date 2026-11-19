@@ -15,10 +15,10 @@ La estandarización de comandos se encapsula en `package.json`, asegurando que l
 
 | Archivo / Ruta | Acción (`CREAR` / `MODIFICAR`) | Responsabilidad Técnica | Requisitos Cubiertos (`RF-XX`) |
 | :--- | :--- | :--- | :--- |
-| `flake.nix` | `CREAR` | Definición declarativa hermética de inputs y `devShells.default` con `nodejs_22`. | `RF-01`, `RNF-01` |
-| `.envrc` | `CREAR` | Integración automática con `direnv` mediante directiva `use flake`. | `RF-02` |
-| `package.json` | `MODIFICAR` | Formalización de scripts `check`, `typecheck` y orquestador `test`, más dependencias necesarias (`@astrojs/check`, `typescript`). | `RF-03`, `RF-04`, `RF-05`, `RF-06`, `RF-07` |
-| `.gitignore` | `MODIFICAR` | Exclusión del directorio temporal `.direnv` generado por la herramienta de shell. | `RNF-01` |
+| `flake.nix` | `CREAR` | Definición declarativa hermética de inputs y `devShells.default` con `nodejs_22`. | `001-RF-01`, `001-RNF-01` |
+| `.envrc` | `CREAR` | Integración automática con `direnv` mediante directiva `use flake`. | `001-RF-02` |
+| `package.json` | `MODIFICAR` | Formalización de scripts `check`, `typecheck` y orquestador `test`, más dependencias necesarias (`@astrojs/check`, `typescript`). | `001-RF-03`, `001-RF-04`, `001-RF-05`, `001-RF-06`, `001-RF-07` |
+| `.gitignore` | `MODIFICAR` | Exclusión del directorio temporal `.direnv` generado por la herramienta de shell. | `001-RNF-01` |
 
 ## 3. Contratos, Firmas y Modelo de Datos
 
@@ -76,18 +76,18 @@ La estandarización de comandos se encapsula en `package.json`, asegurando que l
 
 ## 5. Secuencia de Tareas Atómicas (TDD)
 
-- [ ] **T1. Crear `flake.nix` y actualizar `.gitignore`** (`RF-01`, `RNF-01`)
+- [ ] **T1. Crear `flake.nix` y actualizar `.gitignore`** (`001-RF-01`, `001-RNF-01`)
   - _Archivos:_ `flake.nix`, `.gitignore`
-  - _Hecho cuando:_ Los comandos `CHK-01` y `CHK-98` devuelven exit code `0`.
-- [ ] **T2. Configurar integración de shell `.envrc`** (`RF-02`)
+  - _Hecho cuando:_ Los comandos `001-CHK-01` y `001-CHK-98` devuelven exit code `0`.
+- [ ] **T2. Configurar integración de shell `.envrc`** (`001-RF-02`)
   - _Archivos:_ `.envrc`
-  - _Hecho cuando:_ El comando `CHK-02` devuelve exit code `0`.
-- [ ] **T3. Incorporar scripts de verificación determinista en `package.json`** (`RF-03`, `RF-07`)
+  - _Hecho cuando:_ El comando `001-CHK-02` devuelve exit code `0`.
+- [ ] **T3. Incorporar scripts de verificación determinista en `package.json`** (`001-RF-03`, `001-RF-07`)
   - _Archivos:_ `package.json`
-  - _Hecho cuando:_ Los comandos `CHK-03` y `CHK-07` devuelven exit code `0`.
-- [ ] **T4. Instalar dependencias de desarrollo y validar tipos** (`RF-04`)
+  - _Hecho cuando:_ Los comandos `001-CHK-03` y `001-CHK-07` devuelven exit code `0`.
+- [ ] **T4. Instalar dependencias de desarrollo y validar tipos** (`001-RF-04`)
   - _Archivos:_ `package.json`, `package-lock.json`
-  - _Hecho cuando:_ El comando `CHK-04` devuelve exit code `0`.
-- [ ] **T5. Ejecutar la compilación estática y verificar suite completa** (`RF-05`, `RF-06`, `GLOBAL`)
+  - _Hecho cuando:_ El comando `001-CHK-04` devuelve exit code `0`.
+- [ ] **T5. Ejecutar la compilación estática y verificar suite completa** (`001-RF-05`, `001-RF-06`, `GLOBAL`)
   - _Archivos:_ `dist/`
-  - _Hecho cuando:_ Los comandos `CHK-05`, `CHK-06` y `CHK-99` devuelven exit code `0`.
+  - _Hecho cuando:_ Los comandos `001-CHK-05`, `001-CHK-06` y `001-CHK-99` devuelven exit code `0`.

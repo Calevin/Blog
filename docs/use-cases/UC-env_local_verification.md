@@ -1,6 +1,6 @@
 # UC-env_local_verification: Entorno Local Reproducible y Verificacion Determinista
 
-> **Trazabilidad SDD:** Derivado de la spec `specs/001_entorno_local_verificacion_spec.md` (Requisitos: `RF-01` a `RF-07`, `RNF-01`).
+> **Trazabilidad SDD:** Derivado de la spec `specs/001_entorno_local_verificacion_spec.md` (Requisitos: `001-RF-01` a `001-RF-07`, `001-RNF-01`).
 
 ## 1. Ficha de Intencion
 - **ID:** UC-env_local_verification

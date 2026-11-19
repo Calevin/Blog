@@ -1,8 +1,8 @@
 {
   "tasks": {
     "001_entorno_local_verificacion": {
-      "spec_hash": "9bdc31d3a3d6900e767f20a404667ccdd195153aaa944fd6afd40250d5f1a630",
-      "verifier_hash": "bb8355b31004abda9b678381d98bfd7f19df7a83ac1d44f5a47ad65f6c6f9939",
+      "spec_hash": "5f5d40b0f366e3bbdff9b182c0713984ef045456a41f66a09cd7d51cf7cdb43f",
+      "verifier_hash": "3b3a0505daaa0caa4995745dfa2b2ae49a7fd8ddce68f6dcc94d9beb58e157ca",
       "verified": true,
       "commit_hash": "929ba43"
     }
